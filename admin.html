@@ -1,0 +1,739 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MTN MoMo · Send Payment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mtn-yellow:#FFCC00;
+  --mtn-yellow-dark:#F5B500;
+  --mtn-yellow-light:#FFF8E1;
+  --mtn-blue:#0047AB;
+  --mtn-blue-dark:#003380;
+  --mtn-navy:#003366;
+  --mtn-green:#22A356;
+  --mtn-green-soft:#E8F5EE;
+  --mtn-red:#E31B23;
+  --mtn-red-soft:#FDECEA;
+  --bg-page:#F1F5F9;
+  --text-primary:#1F2937;
+  --text-muted:#6B7280;
+  --border-color:#E5E7EB;
+  --border-input:#CBD5E1;
+  --soft:#F8FAFC;
+  --radius-card:14px;
+  --radius-input:10px;
+  --radius-btn:10px;
+  --font-family:'Poppins',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --shadow-sm:0 1px 2px 0 rgba(0,0,0,.05);
+  --shadow-card:0 4px 20px -2px rgba(0,0,0,.06),0 2px 6px -1px rgba(0,0,0,.04);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-family);background:var(--bg-page);color:var(--text-primary);min-height:100vh;-webkit-font-smoothing:antialiased;line-height:1.5;font-size:14px}
+
+.admin-navbar{background:#fff;border-bottom:1px solid var(--border-color);padding:12px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;box-shadow:var(--shadow-sm)}
+.brand-badge{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand-logo-wrap{display:flex;align-items:center;gap:10px}
+.brand-logo{height:32px;width:auto;display:block;flex-shrink:0;border-radius:6px;object-fit:contain}
+.brand-mtn{font-size:20px;font-weight:800;letter-spacing:-.4px;color:var(--mtn-blue);line-height:1;white-space:nowrap}
+.brand-momo{font-size:20px;font-weight:800;letter-spacing:-.4px;color:var(--mtn-navy);line-height:1;white-space:nowrap}
+.admin-shield-tag{font-size:10px;font-weight:700;background:var(--mtn-yellow-light);color:var(--mtn-navy);padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.6px;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--mtn-yellow)}
+.admin-nav-meta{display:flex;align-items:center;gap:14px}
+.admin-live-indicator{font-size:11.5px;font-weight:600;color:#059669;display:inline-flex;align-items:center;gap:7px;background:var(--mtn-green-soft);padding:6px 12px;border-radius:999px}
+.pulse-dot{width:7px;height:7px;background-color:var(--mtn-green);border-radius:50%;box-shadow:0 0 0 0 rgba(34,163,86,.6);animation:pulseGlow 2s infinite}
+@keyframes pulseGlow{0%{transform:scale(.95);box-shadow:0 0 0 0 rgba(34,163,86,.6)}70%{transform:scale(1);box-shadow:0 0 0 6px rgba(34,163,86,0)}100%{transform:scale(.95);box-shadow:0 0 0 0 rgba(34,163,86,0)}}
+.btn-secondary-sm{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;border:1px solid var(--border-color);background:#fff;font-size:12.5px;font-weight:600;color:var(--text-primary);cursor:pointer;transition:all .15s ease;font-family:inherit}
+.btn-secondary-sm:hover{background:var(--soft);border-color:var(--text-muted)}
+
+.admin-main{padding:24px;max-width:1240px;margin:0 auto;width:100%}
+.admin-container{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+.admin-card{background:#fff;border-radius:var(--radius-card);border:1px solid var(--border-color);box-shadow:var(--shadow-card);padding:24px}
+.admin-card-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--border-color)}
+.header-icon-box{width:44px;height:44px;border-radius:11px;background:var(--mtn-yellow-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--mtn-yellow)}
+.admin-card-title{font-size:19px;font-weight:800;color:var(--mtn-navy);line-height:1.25;letter-spacing:-.3px}
+.admin-card-subtitle{font-size:12.5px;color:var(--text-muted);margin-top:4px;line-height:1.5}
+
+.form-group{margin-bottom:16px}
+.label-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+label{display:block;font-size:12.5px;font-weight:600;color:#334155;margin-bottom:6px}
+.required{color:var(--mtn-red)}
+.helper-pill{font-size:10.5px;font-weight:700;color:var(--mtn-blue);background:#E0F2FE;padding:3px 9px;border-radius:999px;border:1px solid #BAE6FD}
+.field-hint{display:block;font-size:11.5px;color:var(--text-muted);margin-top:5px}
+.field-hint strong{color:var(--text-primary);font-weight:700}
+.styled-input,.styled-select{width:100%;padding:10px 14px;font-size:13.5px;font-family:inherit;color:var(--text-primary);background:#fff;border:1.5px solid var(--border-input);border-radius:var(--radius-input);outline:none;transition:all .15s ease}
+.styled-input:focus,.styled-select:focus{border-color:var(--mtn-blue);box-shadow:0 0 0 3px rgba(0,71,171,.12)}
+.styled-select{cursor:pointer;background-image:url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");background-repeat:no-repeat;background-position:right 12px center;background-size:16px;padding-right:36px;appearance:none;-webkit-appearance:none}
+.uppercase-text{text-transform:uppercase;font-weight:600;letter-spacing:.5px}
+.field-helper-btn{background:none;border:none;color:var(--mtn-blue);font-size:11.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:2px 4px;font-family:inherit}
+.field-helper-btn:hover{text-decoration:underline}
+.phone-input-combined{display:flex;border:1.5px solid var(--border-input);border-radius:var(--radius-input);overflow:hidden;background:#fff;transition:all .15s ease}
+.phone-input-combined:focus-within{border-color:var(--mtn-blue);box-shadow:0 0 0 3px rgba(0,71,171,.12)}
+.country-prefix-addon{display:flex;align-items:center;gap:6px;padding:0 12px;background:var(--mtn-yellow-light);border-right:1.5px solid var(--mtn-yellow);font-size:13px;font-weight:700;color:var(--mtn-navy);user-select:none;min-width:56px}
+.phone-field{border:none !important;border-radius:0 !important;box-shadow:none !important}
+.form-row-2col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+.purpose-highlight{background:#FFFDF5;border:1.5px solid #F2E4B8;border-radius:10px;padding:14px 16px;margin-bottom:16px;position:relative}
+.purpose-highlight::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--mtn-yellow);border-radius:10px 0 0 10px}
+.purpose-highlight label{color:#8A6600;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.purpose-highlight .purpose-pill{font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#8A6600;background:rgba(255,204,0,.20);padding:2px 7px;border-radius:4px}
+.purpose-highlight .field-hint{color:#8A6600}
+.purpose-highlight .styled-input{background:#fff;border-color:#E8D9A8}
+.purpose-highlight .styled-input:focus{border-color:var(--mtn-yellow-dark);box-shadow:0 0 0 3px rgba(255,204,0,.22)}
+
+.btn-primary-block{width:100%;background:var(--mtn-blue);color:#fff;border:none;border-radius:12px;padding:20px 24px;min-height:64px;font-size:17px;font-weight:800;letter-spacing:0.3px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:all .2s ease;box-shadow:0 10px 24px rgba(0,71,171,.25);margin-top:12px;font-family:inherit}
+.btn-primary-block:hover:not(:disabled){background:var(--mtn-blue-dark);transform:translateY(-1px);box-shadow:0 12px 28px rgba(0,71,171,.35)}
+.btn-primary-block:active:not(:disabled){transform:translateY(0)}
+.btn-primary-block:disabled{opacity:.6;cursor:not-allowed}
+.btn-primary-block svg{width:20px;height:20px}
+
+.admin-column-right{display:flex;flex-direction:column;gap:22px}
+.link-showcase-card{border-top:4px solid var(--mtn-yellow);position:relative}
+.card-status-tag{margin-bottom:12px}
+.status-ready-pill{font-size:10px;font-weight:700;background:var(--mtn-green-soft);color:#047857;padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.6px}
+.showcase-title{font-size:17px;font-weight:800;color:var(--mtn-navy);margin-bottom:6px;letter-spacing:-.2px}
+.showcase-desc{font-size:12.5px;color:var(--text-muted);line-height:1.55;margin-bottom:18px}
+.share-link-wrapper{margin-bottom:14px}
+.link-input-group{display:flex;background:var(--soft);border:1.5px solid var(--border-input);border-radius:8px;overflow:hidden;padding:4px;gap:4px}
+.share-url-input{flex:1;border:none;background:transparent;padding:9px 12px;font-size:12px;font-family:"SF Mono",Monaco,Consolas,monospace;color:#1E293B;outline:none;min-width:0}
+.btn-copy-link{background:var(--mtn-blue);color:#fff;border:none;border-radius:6px;padding:11px 16px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .15s ease;white-space:nowrap;font-family:inherit}
+.btn-copy-link:hover{background:var(--mtn-blue-dark)}
+.showcase-actions-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.btn-action-outline{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 14px;border:1.5px solid var(--border-input);background:#fff;border-radius:8px;font-size:13px;font-weight:600;color:var(--text-primary);cursor:pointer;transition:all .15s ease;font-family:inherit}
+.btn-action-outline:hover{background:var(--soft);border-color:var(--mtn-blue);color:var(--mtn-blue)}
+.link-meta-summary{background:var(--soft);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;border:1px solid #F1F5F9}
+.meta-item{display:flex;flex-direction:column;gap:3px;min-width:0}
+.m-lbl{font-size:10.5px;font-weight:600;color:#64748B;text-transform:uppercase;letter-spacing:.5px}
+.m-val{font-size:12.5px;font-weight:700;color:var(--text-primary);word-break:break-word}
+.m-val.highlight{color:var(--mtn-blue);font-weight:800}
+.m-val.code{font-family:"SF Mono",Monaco,Consolas,monospace;background:#E2E8F0;padding:2px 6px;border-radius:4px;display:inline-block;width:fit-content;font-size:11.5px}
+
+.history-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #F1F5F9}
+.history-title{font-size:14.5px;font-weight:800;color:var(--mtn-navy);letter-spacing:-.2px}
+.history-subtitle{font-size:11.5px;color:var(--text-muted)}
+.btn-clear-text{background:none;border:none;color:var(--mtn-red);font-size:11.5px;font-weight:600;cursor:pointer;padding:2px 6px;font-family:inherit}
+.btn-clear-text:hover{text-decoration:underline}
+.admin-history-list{display:flex;flex-direction:column;gap:10px;max-height:400px;overflow-y:auto}
+.history-empty{font-size:12.5px;color:#94A3B8;text-align:center;padding:24px 12px;line-height:1.5}
+.history-item-row{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;border-radius:10px;background:var(--soft);border:1px solid #F1F5F9;gap:10px;transition:all .15s ease}
+.history-item-row:hover{background:#EFF6FF;border-color:#DBEAFE}
+.hist-info{flex:1;min-width:0}
+.hist-name{font-size:12.5px;font-weight:700;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-code{font-size:10.5px;font-family:"SF Mono",Monaco,Consolas,monospace;color:#475569;font-weight:600;background:#E2E8F0;padding:1px 5px;border-radius:3px;margin-left:4px}
+.hist-sub{font-size:10.5px;color:#64748B;margin-top:3px}
+.hist-amt{font-size:12.5px;font-weight:800;color:var(--mtn-blue);white-space:nowrap}
+.hist-actions{display:flex;gap:4px;flex-shrink:0}
+.btn-hist-action{background:#fff;border:1.5px solid var(--border-input);border-radius:5px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#475569;transition:all .15s ease;font-size:13px;font-family:inherit}
+.btn-hist-action:hover{background:var(--mtn-blue);border-color:var(--mtn-blue);color:#fff}
+.btn-hist-action.delete:hover{background:var(--mtn-red);border-color:var(--mtn-red);color:#fff}
+
+.toast-notification{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--mtn-navy);color:#fff;padding:12px 20px;border-radius:9px;font-size:12.5px;font-weight:600;box-shadow:0 10px 25px rgba(0,0,0,.25);z-index:2000;opacity:0;transition:all .3s cubic-bezier(.16,1,.3,1);pointer-events:none;max-width:90%;text-align:center;font-family:var(--font-family)}
+.toast-notification.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast-notification.error{background:var(--mtn-red)}
+
+@media (max-width:960px){.admin-container{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .admin-navbar{align-items:flex-start;flex-direction:column;gap:12px;padding:12px 16px}
+  .admin-main{padding:16px 12px 24px}
+  .admin-card{padding:18px;border-radius:12px}
+  .admin-card-title{font-size:17px}
+  .form-row-2col,.showcase-actions-grid,.link-meta-summary{grid-template-columns:1fr}
+  .link-input-group{flex-direction:column;gap:6px}
+  .share-url-input,.btn-copy-link{width:100%}
+  .btn-copy-link{justify-content:center}
+  .history-item-row{align-items:flex-start;flex-direction:column}
+  .hist-info,.hist-amt,.hist-actions{width:100%}
+  .hist-actions{justify-content:flex-end}
+  .styled-input,.styled-select{font-size:16px}
+  .brand-logo{height:28px}
+  .brand-mtn,.brand-momo{font-size:18px}
+  .btn-primary-block{min-height:60px;font-size:16px;padding:18px 20px}
+}
+</style>
+</head>
+<body>
+
+<header class="admin-navbar">
+  <div class="admin-nav-brand">
+    <div class="brand-badge">
+      <div class="brand-logo-wrap">
+        <img
+          src="https://i.pinimg.com/1200x/f2/f9/38/f2f9385a59cf088b7b77472f3636d4fb.jpg"
+          alt="MTN MoMo"
+          class="brand-logo"
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'"
+        >
+        <span class="brand-mtn">MTN</span><span class="brand-momo">&nbsp;MoMo</span>
+      </div>
+      <span class="admin-shield-tag">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        Admin Portal
+      </span>
+    </div>
+  </div>
+  <div class="admin-nav-meta">
+    <span class="admin-live-indicator"><span class="pulse-dot"></span> MTN MoMo Network Active</span>
+    <button type="button" class="btn-secondary-sm" onclick="loadSampleAdminData()">Clear Form</button>
+  </div>
+</header>
+
+<main class="admin-main">
+  <div class="admin-container">
+
+    <div class="admin-card form-column">
+      <div class="admin-card-header">
+        <div class="header-icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0047AB" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+        </div>
+        <div>
+          <h1 class="admin-card-title">Send Payment</h1>
+          <p class="admin-card-subtitle">Set up an outgoing MTN MoMo transfer and generate a secure shareable link.</p>
+        </div>
+      </div>
+
+      <form id="admin-payment-form" onsubmit="handleAdminFormSubmit(event)">
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="adminCountrySelect">Country <span class="required">*</span></label>
+            <span class="helper-pill">MTN MoMo Markets</span>
+          </div>
+          <select id="adminCountrySelect" class="styled-select" onchange="handleAdminCountryChange()" required>
+            <option value="" data-flag="" data-country="" data-currency="" data-lang="en" disabled selected>Select country…</option>
+            <option value="+256" data-flag="🇺🇬" data-country="Uganda" data-currency="UGX" data-lang="en">🇺🇬 Uganda (+256)</option>
+            <option value="+237" data-flag="🇨🇲" data-country="Cameroon" data-currency="XAF" data-lang="fr">🇨🇲 Cameroon (+237)</option>
+            <option value="+260" data-flag="🇿🇲" data-country="Zambia" data-currency="ZMW" data-lang="en">🇿🇲 Zambia (+260)</option>
+            <option value="+233" data-flag="🇬🇭" data-country="Ghana" data-currency="GHS" data-lang="en">🇬🇭 Ghana (+233)</option>
+            <option value="+229" data-flag="🇧🇯" data-country="Benin" data-currency="XOF" data-lang="fr">🇧🇯 Benin (+229)</option>
+            <option value="+267" data-flag="🇧🇼" data-country="Botswana" data-currency="BWP" data-lang="en">🇧🇼 Botswana (+267)</option>
+            <option value="+250" data-flag="🇷🇼" data-country="Rwanda" data-currency="RWF" data-lang="en">🇷🇼 Rwanda (+250)</option>
+            <option value="+268" data-flag="🇸🇿" data-country="eSwatini" data-currency="SZL" data-lang="en">🇸🇿 eSwatini (+268)</option>
+            <option value="+225" data-flag="🇨🇮" data-country="Côte d'Ivoire" data-currency="XOF" data-lang="fr">🇨🇮 Côte d'Ivoire (+225)</option>
+            <option value="+242" data-flag="🇨🇬" data-country="Congo Brazzaville" data-currency="XAF" data-lang="fr">🇨🇬 Congo Brazzaville (+242)</option>
+            <option value="+231" data-flag="🇱🇷" data-country="Liberia" data-currency="LRD" data-lang="en">🇱🇷 Liberia (+231)</option>
+          </select>
+          <span class="field-hint" id="country-hint"></span>
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="adminLanguage">Client Language <span class="required">*</span></label>
+            <span class="helper-pill">UI Language</span>
+          </div>
+          <select id="adminLanguage" class="styled-select" required>
+            <option value="en">🇬🇧 English</option>
+            <option value="fr">🇫🇷 Français</option>
+          </select>
+          <span class="field-hint" id="lang-hint">All client pages will display in the selected language.</span>
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="adminTrackingNumber">Reference Number <span class="required">*</span></label>
+            <button type="button" class="field-helper-btn" onclick="generateAdminTracking()">Auto-Generate</button>
+          </div>
+          <input type="text" id="adminTrackingNumber" placeholder="e.g. JHGFDWQTD" required autocomplete="off" class="styled-input uppercase-text">
+        </div>
+
+        <div class="form-group">
+          <label for="adminModeOfPayment">Payment Method <span class="required">*</span></label>
+          <input type="text" id="adminModeOfPayment" placeholder="e.g. Bank Transfer / Escrow" required autocomplete="off" class="styled-input">
+        </div>
+
+        <div class="form-group">
+          <label for="adminAccountName">Client Name (Receiving) <span class="required">*</span></label>
+          <input type="text" id="adminAccountName" placeholder="e.g. John Ssemakula" required autocomplete="off" class="styled-input">
+        </div>
+
+        <div class="form-group">
+          <label for="adminAccountNumber">Client Phone / Account Number <span class="required">*</span></label>
+          <div class="phone-input-combined">
+            <span class="country-prefix-addon"><span id="admin-flag-icon"></span><span id="admin-dial-code"></span></span>
+            <input type="text" id="adminAccountNumber" placeholder="e.g. 0771234567" required autocomplete="off" class="styled-input phone-field">
+          </div>
+        </div>
+
+        <div class="form-row-2col">
+          <div class="form-group">
+            <label for="adminAmount">Amount <span class="required">*</span></label>
+            <input type="number" id="adminAmount" step="0.01" min="0.01" placeholder="e.g. 50000" required class="styled-input">
+          </div>
+          <div class="form-group">
+            <label for="adminCurrency">Currency <span class="required">*</span></label>
+            <input type="text" id="adminCurrency" placeholder="e.g. UGX" required autocomplete="off" class="styled-input uppercase-text">
+          </div>
+        </div>
+
+        <div class="purpose-highlight">
+          <div class="label-row">
+            <label for="adminPurpose">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8A6600" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+              Purpose / Category
+            </label>
+            <span class="purpose-pill">Shown to client</span>
+          </div>
+          <input type="text" id="adminPurpose" placeholder="e.g. Purchasing (Samsung 55&quot; TV)" autocomplete="off" class="styled-input">
+          <span class="field-hint">Describe what the payment is for. Displayed prominently on the client page.</span>
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="adminLinkExpiry">Link Expires In <span class="required">*</span></label>
+            <span class="helper-pill">Auto-invalidates</span>
+          </div>
+          <select id="adminLinkExpiry" class="styled-select" required>
+            <option value="1">1 hour</option>
+            <option value="3">3 hours</option>
+            <option value="6" selected>6 hours</option>
+            <option value="10">10 hours</option>
+            <option value="24">24 hours</option>
+          </select>
+          <span class="field-hint" id="expiry-hint">Link will expire automatically after 6 hours.</span>
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="adminMarketedBy">Sender / From Name</label>
+            <span class="helper-pill">Optional</span>
+          </div>
+          <input type="text" id="adminMarketedBy" placeholder="e.g. MTN MoMo / Corporate Client" autocomplete="off" class="styled-input">
+          <span class="field-hint">Displayed as <strong>"From"</strong> on the client page. Leave blank to show <strong>"MTN MoMo"</strong>.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="adminReceiptOptional">Service / Receipt Note (Optional)</label>
+          <input type="text" id="adminReceiptOptional" placeholder="e.g. Payment Authorization" autocomplete="off" class="styled-input">
+        </div>
+
+        <button type="submit" class="btn-primary-block" id="btnAdminSubmit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+          <span>Generate Secure Link</span>
+        </button>
+      </form>
+    </div>
+
+    <div class="admin-column-right">
+
+      <div class="admin-card link-showcase-card">
+        <div class="card-status-tag"><span class="status-ready-pill" id="link-status-pill">Link Ready to Share</span></div>
+        <h2 class="showcase-title">Client Payment Link</h2>
+        <p class="showcase-desc">Short secure link. Send it to your client so they can open the MTN MoMo receipt and confirm the incoming transfer.</p>
+
+        <div class="share-link-wrapper">
+          <div class="link-input-group">
+            <input type="text" id="admin-share-link-input" readonly class="share-url-input" placeholder="Submit the form to generate a short link">
+            <button type="button" class="btn-copy-link" onclick="copyAdminGeneratedLink()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span id="copy-btn-label">Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="showcase-actions-grid">
+          <button type="button" class="btn-action-outline" onclick="openClientPreviewInNewTab()">Preview Client</button>
+          <button type="button" class="btn-action-outline" onclick="shareViaWhatsApp()">Share WhatsApp</button>
+        </div>
+
+        <div class="link-meta-summary">
+          <div class="meta-item"><span class="m-lbl">Client (receiving)</span><span class="m-val" id="summary-recipient">—</span></div>
+          <div class="meta-item"><span class="m-lbl">Amount</span><span class="m-val highlight" id="summary-amount">—</span></div>
+          <div class="meta-item"><span class="m-lbl">Purpose</span><span class="m-val" id="summary-purpose">—</span></div>
+          <div class="meta-item"><span class="m-lbl">Country</span><span class="m-val" id="summary-country">—</span></div>
+          <div class="meta-item"><span class="m-lbl">Language</span><span class="m-val" id="summary-language">—</span></div>
+          <div class="meta-item"><span class="m-lbl">Reference</span><span class="m-val code" id="summary-tracking">—</span></div>
+          <div class="meta-item"><span class="m-lbl">Expires</span><span class="m-val" id="summary-expiry">—</span></div>
+        </div>
+      </div>
+
+      <div class="admin-card history-card">
+        <div class="history-header">
+          <div>
+            <h3 class="history-title">Sent Payments</h3>
+            <span class="history-subtitle">Stored locally in this browser</span>
+          </div>
+          <button type="button" class="btn-clear-text" onclick="clearAdminHistory()">Clear</button>
+        </div>
+        <div id="admin-history-list" class="admin-history-list"></div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<div id="toast" class="toast-notification"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   API_BASE — HARD-PINNED to the MTN MoMo Railway backend.
+   ═══════════════════════════════════════════════════════════ */
+const RAILWAY_HOST = 'https://momo-banking-receipt-production.up.railway.app';
+const API_BASE = RAILWAY_HOST;
+
+const CLIENT_BASE = (function () {
+  if (window.location.protocol === 'file:') return RAILWAY_HOST;
+  return window.location.origin;
+})();
+
+const STORAGE_KEY_RECEIPTS = 'mtn_momo_receipts_history';
+const STORAGE_KEY_CURRENT  = 'mtn_momo_current_receipt';
+
+const DEFAULT_SAMPLE_DATA = {
+  trackingNumber:'', modeOfPayment:'', accountName:'', countryCode:'', countryFlag:'',
+  countryName:'', accountNumber:'', amount:'', currency:'', receiptOptional:'',
+  marketedBy:'', purpose:'', lang:'en', timestamp:'', isAccepted:false, isDeclined:false, expiryHours: 6
+};
+
+const LANG_LABELS = { en: 'English', fr: 'Français' };
+
+let currentReceipt = { ...DEFAULT_SAMPLE_DATA };
+
+function initAdminPage(){
+  const saved = localStorage.getItem(STORAGE_KEY_CURRENT);
+  if(saved){
+    try{ currentReceipt = { ...DEFAULT_SAMPLE_DATA, ...JSON.parse(saved) }; }
+    catch(e){ currentReceipt = {...DEFAULT_SAMPLE_DATA}; }
+  }
+  populateAdminForm(currentReceipt);
+  updateGeneratedLinkDisplay(currentReceipt);
+  renderAdminHistory();
+}
+
+function handleAdminCountryChange(){
+  const select = document.getElementById('adminCountrySelect');
+  if(!select) return;
+  const opt = select.options[select.selectedIndex];
+  const dialCode = opt.value || '';
+  const flag = opt.getAttribute('data-flag') || '';
+  const countryName = opt.getAttribute('data-country') || '';
+  const defaultCurr = opt.getAttribute('data-currency') || '';
+  const defaultLang = opt.getAttribute('data-lang') || 'en';
+  const dialEl = document.getElementById('admin-dial-code');
+  const flagEl = document.getElementById('admin-flag-icon');
+  const hintEl = document.getElementById('country-hint');
+  const currInput = document.getElementById('adminCurrency');
+  const langSelect = document.getElementById('adminLanguage');
+  if(dialEl) dialEl.textContent = dialCode;
+  if(flagEl) flagEl.textContent = flag;
+  if(hintEl) hintEl.textContent = countryName ? `Selected: ${countryName} MTN MoMo (${dialCode})` : '';
+  if(currInput && !currInput.value) currInput.value = defaultCurr;
+  if(langSelect && defaultLang) langSelect.value = defaultLang;
+}
+
+function handleAdminExpiryChange(){
+  const sel = document.getElementById('adminLinkExpiry');
+  const hintEl = document.getElementById('expiry-hint');
+  if(sel && hintEl){
+    const hours = parseInt(sel.value, 10) || 6;
+    hintEl.textContent = `Link will expire automatically after ${hours} hour${hours === 1 ? '' : 's'}.`;
+  }
+}
+
+function generateAdminTracking(){
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let result = '';
+  for(let i=0;i<9;i++) result += chars.charAt(Math.floor(Math.random()*chars.length));
+  const input = document.getElementById('adminTrackingNumber');
+  if(input) input.value = result;
+  showToast(`Generated Reference: ${result}`);
+}
+
+function populateAdminForm(data){
+  document.getElementById('adminTrackingNumber').value = data.trackingNumber || '';
+  document.getElementById('adminModeOfPayment').value = data.modeOfPayment || '';
+  document.getElementById('adminAccountName').value = data.accountName || '';
+  const countrySelect = document.getElementById('adminCountrySelect');
+  if(data.countryCode){
+    const exists = Array.from(countrySelect.options).some(o => o.value === data.countryCode);
+    if(exists) countrySelect.value = data.countryCode;
+  }
+  handleAdminCountryChange();
+  const langSelect = document.getElementById('adminLanguage');
+  if (langSelect && data.lang) langSelect.value = data.lang;
+  document.getElementById('adminAccountNumber').value = data.accountNumber || '';
+  document.getElementById('adminAmount').value = data.amount || '';
+  document.getElementById('adminCurrency').value = data.currency || '';
+  document.getElementById('adminReceiptOptional').value = data.receiptOptional || '';
+  const mkInput = document.getElementById('adminMarketedBy');
+  if (mkInput) mkInput.value = data.marketedBy || '';
+  const puInput = document.getElementById('adminPurpose');
+  if (puInput) puInput.value = data.purpose || '';
+  const expirySel = document.getElementById('adminLinkExpiry');
+  if(expirySel){
+    expirySel.value = String(data.expiryHours || 6);
+    handleAdminExpiryChange();
+  }
+}
+
+async function handleAdminFormSubmit(e){
+  e.preventDefault();
+
+  const btn = document.getElementById('btnAdminSubmit');
+  btn.disabled = true;
+  const originalHTML = btn.innerHTML;
+  btn.textContent = 'Generating secure link…';
+
+  const countrySelect = document.getElementById('adminCountrySelect');
+  const opt = countrySelect.options[countrySelect.selectedIndex];
+  const countryCode = opt.value || '';
+  const countryFlag = opt.getAttribute('data-flag') || '';
+  const countryName = opt.getAttribute('data-country') || '';
+  const langSelect = document.getElementById('adminLanguage');
+  const lang = (langSelect?.value || 'en').toLowerCase();
+  const now = new Date();
+  const monthNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const hours = String(now.getHours()).padStart(2,'0');
+  const mins = String(now.getMinutes()).padStart(2,'0');
+  const currentFormattedTime = `${monthNames[now.getMonth()]} ${now.getDate()} ${hours}:${mins}`;
+
+  const expirySelect = document.getElementById('adminLinkExpiry');
+  const expiryHours = parseInt(expirySelect.value, 10) || 6;
+
+  const newRecord = {
+    trackingNumber: document.getElementById('adminTrackingNumber').value.trim().toUpperCase(),
+    modeOfPayment: document.getElementById('adminModeOfPayment').value.trim(),
+    accountName: document.getElementById('adminAccountName').value.trim(),
+    countryCode, countryFlag, countryName,
+    network: 'mtn',
+    lang: lang,
+    accountNumber: document.getElementById('adminAccountNumber').value.trim(),
+    amount: parseFloat(document.getElementById('adminAmount').value || 0).toFixed(2),
+    currency: document.getElementById('adminCurrency').value.trim().toUpperCase(),
+    receiptOptional: document.getElementById('adminReceiptOptional').value.trim(),
+    marketedBy: (document.getElementById('adminMarketedBy')?.value || '').trim(),
+    purpose: (document.getElementById('adminPurpose')?.value || '').trim(),
+    timestamp: currentFormattedTime,
+    expiryHours: expiryHours,
+    isAccepted:false, isDeclined:false,
+    createdAt: new Date().toISOString()
+  };
+
+  let shortUrl = '';
+  let serverData = null;
+
+  try {
+    const res = await fetch(API_BASE + '/api/links', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(newRecord)
+    });
+
+    const rawText = await res.text();
+    try { serverData = JSON.parse(rawText); } catch(_) { serverData = null; }
+
+    console.log('[admin] POST /api/links', { status: res.status, body: serverData || rawText });
+
+    if (!res.ok) {
+      const detail = (serverData && (serverData.error || serverData.message)) || `HTTP ${res.status}`;
+      throw new Error(detail);
+    }
+    if (!serverData || !serverData.ok || !serverData.code) {
+      throw new Error('Server did not return a link code');
+    }
+
+    const baseUrl = new URL('index.html', CLIENT_BASE);
+    baseUrl.search = '?r=' + encodeURIComponent(serverData.code);
+    baseUrl.hash = '';
+    shortUrl = baseUrl.toString();
+    newRecord.expiresAt = serverData.expiresAt || (Date.now() + expiryHours * 60 * 60 * 1000);
+    newRecord.trackingNumber = serverData.code || newRecord.trackingNumber;
+  } catch (err) {
+    console.error('Short-link creation failed:', err);
+    btn.disabled = false;
+    btn.innerHTML = originalHTML;
+    showToast('⚠ Could not create link: ' + (err.message || 'network error'), true);
+    return;
+  }
+
+  currentReceipt = { ...newRecord, _shortUrl: shortUrl };
+  localStorage.setItem(STORAGE_KEY_CURRENT, JSON.stringify(currentReceipt));
+  saveToHistory(currentReceipt);
+  updateGeneratedLinkDisplay(currentReceipt);
+  renderAdminHistory();
+
+  btn.disabled = false;
+  btn.innerHTML = originalHTML;
+
+  navigator.clipboard.writeText(shortUrl).then(()=>{
+    showToast(`✓ Link created & copied (${LANG_LABELS[lang]}, ${expiryHours}h)`);
+  }).catch(()=>{
+    showToast(`✓ Link ready (${LANG_LABELS[lang]}, ${expiryHours}h)`);
+  });
+}
+
+function buildClientPaymentUrl(receipt){
+  const base = new URL('index.html', CLIENT_BASE);
+  base.search = '?r=' + encodeURIComponent(receipt.trackingNumber || '');
+  base.hash = '';
+  return base.toString();
+}
+
+function formatExpiry(ts){
+  if(!ts) return '—';
+  const d = new Date(ts);
+  return d.toLocaleString(undefined, { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' });
+}
+
+function updateGeneratedLinkDisplay(data){
+  const linkInput = document.getElementById('admin-share-link-input');
+  const sumRecipient = document.getElementById('summary-recipient');
+  const sumAmount = document.getElementById('summary-amount');
+  const sumPurpose = document.getElementById('summary-purpose');
+  const sumCountry = document.getElementById('summary-country');
+  const sumLanguage = document.getElementById('summary-language');
+  const sumTracking = document.getElementById('summary-tracking');
+  const sumExpiry = document.getElementById('summary-expiry');
+  const statusPill = document.getElementById('link-status-pill');
+
+  const hasData = data && (data.trackingNumber || data.accountName || data.accountNumber || data.amount);
+  const shareUrl = hasData ? (data._shortUrl || buildClientPaymentUrl(data)) : '';
+  if(linkInput) linkInput.value = shareUrl;
+  if(sumRecipient) sumRecipient.textContent = data.accountName || '—';
+  if(sumAmount) sumAmount.textContent = data.amount ? `${(data.currency||'').toUpperCase()} ${parseFloat(data.amount).toLocaleString(undefined,{maximumFractionDigits:2})}`.trim() : '—';
+  if(sumPurpose) sumPurpose.textContent = data.purpose || '—';
+  if(sumCountry) sumCountry.textContent = data.countryName ? `${data.countryFlag||''} ${data.countryName}`.trim() : '—';
+  if(sumLanguage) sumLanguage.textContent = LANG_LABELS[(data.lang||'en').toLowerCase()] || '—';
+  if(sumTracking) sumTracking.textContent = data.trackingNumber || '—';
+  if(sumExpiry){
+    if(data.expiresAt){
+      sumExpiry.textContent = formatExpiry(data.expiresAt);
+    } else if(data.expiryHours){
+      sumExpiry.textContent = formatExpiry(Date.now() + data.expiryHours * 60 * 60 * 1000);
+    } else {
+      sumExpiry.textContent = '—';
+    }
+  }
+  if(statusPill){
+    statusPill.textContent = shareUrl ? 'Link Ready to Share' : 'No Link Yet';
+  }
+}
+
+function copyAdminGeneratedLink(){
+  const input = document.getElementById('admin-share-link-input');
+  if(!input || !input.value){ showToast('No link yet — generate one first'); return; }
+  input.select(); input.setSelectionRange(0,99999);
+  navigator.clipboard.writeText(input.value).then(()=>{
+    const label = document.getElementById('copy-btn-label');
+    if(label){ const o = label.textContent; label.textContent='Copied!'; setTimeout(()=>label.textContent=o,2000); }
+    showToast('✓ Link copied!');
+  }).catch(()=>showToast('Link copied!'));
+}
+
+function openClientPreviewInNewTab(){
+  if(!currentReceipt || !currentReceipt.trackingNumber){
+    showToast('No payment registered yet');
+    return;
+  }
+  const url = currentReceipt._shortUrl || buildClientPaymentUrl(currentReceipt);
+  window.open(url, '_blank');
+}
+
+function shareViaWhatsApp(){
+  if(!currentReceipt || !currentReceipt.trackingNumber){
+    showToast('No payment registered yet');
+    return;
+  }
+  const url = currentReceipt._shortUrl || buildClientPaymentUrl(currentReceipt);
+  const amt = parseFloat(currentReceipt.amount||0).toLocaleString(undefined, {maximumFractionDigits:0});
+  const purposeLine = currentReceipt.purpose ? `\nPurpose: ${currentReceipt.purpose}` : '';
+  const text = `Hello ${currentReceipt.accountName}, here is your secure MTN MoMo link to receive your payment of ${currentReceipt.currency} ${amt}${purposeLine} (Ref: ${currentReceipt.trackingNumber}):\n\n${url}\n\nPlease click the link to confirm receipt of your payment on MTN MoMo.`;
+  window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`,'_blank');
+}
+
+function loadSampleAdminData(){
+  currentReceipt = {...DEFAULT_SAMPLE_DATA};
+  populateAdminForm(currentReceipt);
+  updateGeneratedLinkDisplay(currentReceipt);
+  showToast('Form cleared.');
+}
+
+function renderAdminHistory(){
+  const listEl = document.getElementById('admin-history-list');
+  if(!listEl) return;
+  const history = getStoredHistory();
+  if(history.length === 0){
+    listEl.innerHTML = `<div class="history-empty">No payments sent yet.<br>Fill the form to create your first payment link.</div>`;
+    return;
+  }
+  listEl.innerHTML = history.map(item=>{
+    const itemUrl = item._shortUrl || buildClientPaymentUrl(item);
+    const amt = parseFloat(item.amount||0).toLocaleString(undefined, {maximumFractionDigits:0});
+    const langTag = (item.lang||'en').toUpperCase();
+    const purposeTag = item.purpose ? ` • ${escapeHtml(item.purpose)}` : '';
+    return `
+    <div class="history-item-row">
+      <div class="hist-info">
+        <div class="hist-name">${escapeHtml(item.accountName)} <span class="hist-code">${escapeHtml(item.trackingNumber)}</span></div>
+        <div class="hist-sub">${escapeHtml(item.countryFlag||'')} ${escapeHtml(item.countryName||'')} • ${escapeHtml(item.modeOfPayment||'')}${purposeTag} • ${escapeHtml(item.timestamp||'')}${item.expiryHours ? ' • expires in '+item.expiryHours+'h' : ''} • ${escapeHtml(langTag)}</div>
+      </div>
+      <div class="hist-amt">${escapeHtml(item.currency)} ${amt}</div>
+      <div class="hist-actions">
+        <button type="button" class="btn-hist-action" title="Copy Link" onclick="copyHistoryLink('${escapeHtml(itemUrl)}')">⧉</button>
+        <button type="button" class="hist-action-open btn-hist-action" title="Open" onclick="window.open('${escapeHtml(itemUrl)}','_blank')">↗</button>
+        <button type="button" class="btn-hist-action delete" title="Delete" onclick="deleteHistoryItem('${escapeHtml(item.trackingNumber)}')">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function copyHistoryLink(url){
+  navigator.clipboard.writeText(url).then(()=>showToast('✓ Link copied!')).catch(()=>showToast('Link copied!'));
+}
+
+function deleteHistoryItem(trackingNumber){
+  let list = getStoredHistory();
+  list = list.filter(r=>r.trackingNumber !== trackingNumber);
+  localStorage.setItem(STORAGE_KEY_RECEIPTS, JSON.stringify(list));
+  renderAdminHistory();
+  showToast('Payment record removed');
+}
+
+function clearAdminHistory(){
+  if(confirm('Clear all sent payment history?')){
+    localStorage.removeItem(STORAGE_KEY_RECEIPTS);
+    renderAdminHistory();
+    showToast('History cleared');
+  }
+}
+
+function getStoredHistory(){
+  try{ const data = localStorage.getItem(STORAGE_KEY_RECEIPTS); return data ? JSON.parse(data) : []; }
+  catch(e){ return []; }
+}
+
+function saveToHistory(item){
+  let list = getStoredHistory();
+  list = list.filter(r=>r.trackingNumber !== item.trackingNumber);
+  list.unshift(item);
+  if(list.length > 20) list = list.slice(0,20);
+  localStorage.setItem(STORAGE_KEY_RECEIPTS, JSON.stringify(list));
+}
+
+let toastTimeout;
+function showToast(message, isError){
+  const toast = document.getElementById('toast');
+  if(!toast) return;
+  toast.textContent = message;
+  toast.classList.toggle('error', !!isError);
+  toast.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(()=>toast.classList.remove('show'), 4200);
+}
+
+function escapeHtml(str){
+  if(str === undefined || str === null) return '';
+  return String(str)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initAdminPage();
+  const sel = document.getElementById('adminLinkExpiry');
+  if(sel) sel.addEventListener('change', handleAdminExpiryChange);
+});
+</script>
+</body>
+</html>
