@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MTN MoMo · Request Unavailable</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --mtn-yellow:        #FFCC00;
+    --mtn-yellow-dark:   #F5B500;
+    --mtn-yellow-light:  #FFF8E1;
+    --mtn-blue:          #0047AB;
+    --mtn-blue-dark:     #003380;
+    --mtn-navy:          #003366;
+    --mtn-white:         #FFFFFF;
+    --mtn-text:          #1F2937;
+    --mtn-muted:         #6B7280;
+    --mtn-border:        #E5E7EB;
+    --mtn-soft:          #F8FAFC;
+    --mtn-page:          #F1F5F9;
+    --mtn-green:         #22A356;
+    --mtn-red:           #E31B23;
+    --mtn-red-soft:      #FDECEA;
+    --mtn-amber:         #F59E0B;
+    --mtn-amber-dark:    #B45309;
+    --mtn-amber-soft:    #FEF3C7;
+    --mtn-amber-border:  #FCD34D;
+    --mtn-blue-soft:     #EEF3FB;
+    --mtn-blue-border:   #C9D4EA;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--mtn-page); color: var(--mtn-text);
+    -webkit-font-smoothing: antialiased; line-height: 1.5;
+    min-height: 100vh; display: flex; justify-content: center; padding: 0;
+  }
+  .phone {
+    width: 100%; max-width: 430px; min-height: 100vh;
+    background: var(--mtn-white); display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
+  }
+
+  .top {
+    position: relative; flex-shrink: 0;
+    background: linear-gradient(160deg, var(--mtn-blue) 0%, var(--mtn-navy) 100%);
+    padding: 24px 22px 30px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    text-align: center;
+    color: #fff;
+  }
+  .top::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: var(--mtn-yellow);
+    border-top-left-radius: 20px; border-top-right-radius: 20px;
+  }
+  .brand-row {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin-bottom: 22px;
+  }
+  .top-logo {
+    height: 32px; width: auto; display: block;
+    flex-shrink: 0;
+    border-radius: 6px; object-fit: contain;
+    background: #fff; padding: 2px 5px;
+  }
+  .brand-text {
+    font-size: 20px; font-weight: 800; letter-spacing: -0.4px;
+    color: #fff; line-height: 1; white-space: nowrap;
+  }
+  .brand-text .brand-momo { color: var(--mtn-yellow); }
+
+  .warn-icon {
+    width: 88px; height: 88px; border-radius: 50%;
+    background: rgba(255,204,0,0.18);
+    border: 3px solid rgba(255,204,0,0.55);
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-bottom: 18px;
+    animation: popIn .55s cubic-bezier(.4, 1.4, .6, 1);
+  }
+  .warn-icon svg {
+    width: 46px; height: 46px;
+    stroke: var(--mtn-yellow); fill: none;
+    stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round;
+  }
+  @keyframes popIn {
+    0%   { transform: scale(0.4); opacity: 0; }
+    100% { transform: scale(1);   opacity: 1; }
+  }
+
+  .page-title {
+    font-size: 22px; font-weight: 800;
+    color: #fff; letter-spacing: -0.4px; line-height: 1.25;
+    margin-bottom: 6px;
+  }
+  .page-sub {
+    font-size: 13px; color: rgba(255,255,255,0.88);
+    line-height: 1.55; max-width: 320px; margin: 0 auto;
+  }
+
+  .body {
+    flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    padding: 22px 20px 24px;
+    display: flex; flex-direction: column;
+  }
+
+  .info-card {
+    background: var(--mtn-blue-soft);
+    border: 1px solid var(--mtn-blue-border);
+    border-left: 4px solid var(--mtn-blue);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .info-card .icon {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    stroke: var(--mtn-blue); fill: none;
+    stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+    margin-top: 1px;
+  }
+  .info-card .text {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #334155;
+  }
+  .info-card .text strong {
+    color: var(--mtn-navy);
+    font-weight: 800;
+  }
+
+  .details-panel {
+    width: 100%; margin-bottom: 22px;
+    background: var(--mtn-white); border-radius: 12px;
+    border: 1px solid var(--mtn-border);
+    overflow: hidden;
+  }
+  .details-panel .panel-title {
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.7px;
+    text-transform: uppercase; color: var(--mtn-muted);
+    padding: 13px 18px 10px;
+    background: var(--mtn-soft);
+    border-bottom: 1px solid var(--mtn-border);
+  }
+  .details-panel .panel-body { padding: 2px 18px 6px; }
+  .detail-row {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 12px; padding: 11px 0;
+    border-bottom: 1px solid var(--mtn-border);
+    font-size: 12.5px;
+  }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-row .k {
+    color: var(--mtn-muted); flex-shrink: 0; font-weight: 500;
+  }
+  .detail-row .v {
+    font-weight: 700; text-align: right;
+    word-break: break-word; color: var(--mtn-text);
+    font-size: 12.5px;
+  }
+  .detail-row .v.code {
+    font-family: "SF Mono", Monaco, Consolas, monospace;
+    background: #E2E8F0; padding: 1px 7px; border-radius: 4px;
+    color: var(--mtn-navy); font-size: 11.5px;
+    letter-spacing: 0.3px;
+  }
+  .detail-row .v.status-warn {
+    color: var(--mtn-amber-dark); font-weight: 800;
+  }
+
+  .reason-box {
+    background: var(--mtn-amber-soft);
+    border: 1.5px solid var(--mtn-amber-border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 22px;
+    text-align: center;
+  }
+  .reason-box .reason-label {
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.7px;
+    text-transform: uppercase; color: var(--mtn-amber-dark);
+    margin-bottom: 6px;
+  }
+  .reason-box .reason-text {
+    font-size: 13px; font-weight: 700;
+    color: var(--mtn-amber-dark); line-height: 1.5;
+  }
+
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .btn-action {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    padding: 15px 18px; font-size: 14px; font-weight: 700;
+    font-family: inherit; cursor: pointer; border-radius: 12px;
+    transition: all .15s ease;
+    -webkit-tap-highlight-color: transparent;
+    text-decoration: none;
+    min-height: 54px;
+  }
+  .btn-action svg {
+    width: 17px; height: 17px;
+    stroke: currentColor; fill: none;
+    stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+  .btn-primary {
+    background: var(--mtn-blue); color: #fff;
+    border: none;
+    box-shadow: 0 8px 20px rgba(0,71,171,0.28);
+  }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-primary:active { transform: scale(0.985); }
+  .btn-secondary {
+    background: #fff; color: var(--mtn-blue);
+    border: 1.5px solid var(--mtn-blue);
+  }
+  .btn-secondary:hover { background: var(--mtn-soft); }
+  .btn-secondary:active { transform: scale(0.985); }
+  .btn-whatsapp {
+    background: #25D366; color: #fff;
+    border: none;
+    box-shadow: 0 8px 20px rgba(37,211,102,0.28);
+  }
+  .btn-whatsapp:hover { filter: brightness(1.06); }
+  .btn-whatsapp:active { transform: scale(0.985); }
+
+  .help-note {
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: var(--mtn-muted);
+    line-height: 1.6;
+    text-align: center;
+  }
+  .help-note strong { color: var(--mtn-text); font-weight: 700; }
+
+  .sb-footer {
+    width: 100%; margin-top: auto;
+    background: var(--mtn-navy);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px;
+  }
+  .foot-brand-row { display: flex; align-items: center; gap: 8px; }
+  .sb-footer .foot-logo {
+    height: 26px; width: auto; display: block; flex-shrink: 0;
+    border-radius: 5px; object-fit: contain;
+    background: #fff; padding: 2px 4px;
+  }
+  .sb-footer .foot-brand-text {
+    font-size: 16px; font-weight: 800; letter-spacing: -0.3px;
+    color: #fff; line-height: 1; white-space: nowrap;
+  }
+  .sb-footer .foot-brand-text .brand-momo { color: var(--mtn-yellow); }
+  .sb-footer .foot-support {
+    font-size: 10.5px; color: rgba(255,255,255,0.72);
+    line-height: 1.5; font-weight: 500; text-align: right;
+  }
+  .sb-footer .foot-support strong {
+    color: var(--mtn-yellow); font-weight: 700; font-size: 11.5px;
+  }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--mtn-navy); color: #fff; padding: 11px 18px; border-radius: 9px;
+    font-size: 12.5px; font-weight: 600; opacity: 0; transition: all .3s ease;
+    z-index: 50; pointer-events: none; max-width: 90%; text-align: center;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 380px) {
+    .top { padding: 20px 18px 24px; }
+    .warn-icon { width: 76px; height: 76px; margin-bottom: 16px; }
+    .warn-icon svg { width: 40px; height: 40px; }
+    .page-title { font-size: 19px; }
+    .page-sub { font-size: 12.5px; }
+    .body { padding: 18px 16px 20px; }
+    .info-card { padding: 12px 14px; }
+    .info-card .text { font-size: 12.5px; }
+    .reason-box { padding: 12px 14px; }
+    .reason-box .reason-text { font-size: 12.5px; }
+    .details-panel .panel-title { padding: 11px 16px 8px; }
+    .details-panel .panel-body { padding: 2px 16px 4px; }
+    .detail-row { padding: 10px 0; }
+    .detail-row .k, .detail-row .v { font-size: 12px; }
+    .btn-action { padding: 13px 16px; font-size: 13px; min-height: 50px; }
+    .sb-footer { padding: 14px 16px; }
+    .sb-footer .foot-logo { height: 22px; }
+    .sb-footer .foot-brand-text { font-size: 14px; }
+    .brand-text { font-size: 18px; }
+    .top-logo { height: 28px; }
+  }
+  @media (min-width: 640px) {
+    body { padding: 32px 0; align-items: center; }
+    .phone {
+      min-height: calc(100vh - 64px); max-height: 900px;
+      border-radius: 20px;
+      box-shadow: 0 30px 80px rgba(0,71,171,0.18); overflow: hidden;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="phone">
+
+  <div class="top">
+    <div class="brand-row">
+      <img
+        class="top-logo"
+        src="https://i.pinimg.com/1200x/f2/f9/38/f2f9385a59cf088b7b77472f3636d4fb.jpg"
+        alt="MTN MoMo"
+        referrerpolicy="no-referrer"
+        onerror="this.style.display='none'"
+      >
+      <span class="brand-text">MTN<span class="brand-momo">&nbsp;MoMo</span></span>
+    </div>
+
+    <div class="warn-icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 8v5M12 16.5v.01"/>
+        <circle cx="12" cy="12" r="10"/>
+      </svg>
+    </div>
+
+    <div class="page-title" id="pageTitle">Request unavailable</div>
+    <div class="page-sub" id="pageSub">This payment request can no longer be completed.</div>
+  </div>
+
+  <div class="body">
+
+    <div class="info-card">
+      <svg class="icon" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="16" x2="12" y2="12"/>
+        <line x1="12" y1="8" x2="12.01" y2="8"/>
+      </svg>
+      <div class="text" id="infoText">
+        <strong>No money has left your account.</strong> You can request a fresh payment link from the sender and try again.
+      </div>
+    </div>
+
+    <div class="reason-box" id="reasonBox">
+      <div class="reason-label" id="reasonLabel">Reason</div>
+      <div class="reason-text" id="reasonText">This request has expired or is no longer active.</div>
+    </div>
+
+    <div class="details-panel" id="detailsPanelWrapper">
+      <div class="panel-title" id="detailsHeading">Request details</div>
+      <div class="panel-body" id="detailsPanel"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-action btn-primary" id="retryBtn" onclick="retryLink()">
+        <svg viewBox="0 0 24 24">
+          <polyline points="1 4 1 10 7 10"/>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+        </svg>
+        <span id="retryLabel">Try again</span>
+      </button>
+
+      <a class="btn-action btn-whatsapp" id="whatsappBtn" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+        <span id="whatsappLabel">Contact sender</span>
+      </a>
+    </div>
+
+    <div class="help-note" id="helpNote">
+      Need help? Tap <strong>Customer Care</strong> below to call MTN support.
+    </div>
+
+    <div class="sb-footer">
+      <div class="foot-brand-row">
+        <img
+          class="foot-logo"
+          src="https://i.pinimg.com/1200x/f2/f9/38/f2f9385a59cf088b7b77472f3636d4fb.jpg"
+          alt="MTN MoMo"
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'"
+        >
+        <span class="foot-brand-text">MTN<span class="brand-momo">&nbsp;MoMo</span></span>
+      </div>
+      <div class="foot-support">
+        <span id="helpLabel">Customer Care</span><br>
+        <span id="callLabel">Call</span> <strong id="supportNum">—</strong>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const API_BASE = 'https://momo-banking-receipt-production.up.railway.app';
+
+  const I18N = {
+    en: {
+      docTitle: 'MTN MoMo · Request Unavailable',
+      pageTitle: 'Request unavailable',
+      pageSub: 'This payment request can no longer be completed.',
+      infoText: '<strong>No money has left your account.</strong> You can request a fresh payment link from the sender and try again.',
+      reasonLabel: 'Reason',
+      reasonExpired: 'This payment link has expired. Payment links are time-limited for your security.',
+      reasonInactive: 'This request is no longer active. It may have been cancelled or already completed.',
+      reasonDeclined: 'This transfer was not completed. You can start over or request a new link from the sender.',
+      reasonFullSms: 'The full MoMo confirmation message is required. Please request a new link and paste the complete message.',
+      reasonNotFound: 'We could not find this payment request. The link may be incomplete or invalid.',
+      reasonUnknown: 'This request can no longer be completed. Please request a new payment link from the sender.',
+      detailsHeading: 'Request details',
+      kReference: 'Reference',
+      kRecipient: 'Recipient',
+      kAmount: 'Amount',
+      kCountry: 'Country',
+      kStatus: 'Status',
+      vStatusExpired: 'Expired',
+      vStatusInactive: 'Inactive',
+      vStatusDeclined: 'Declined',
+      vStatusInvalid: 'Invalid',
+      retryBtn: 'Try again',
+      whatsappBtn: 'Contact sender',
+      helpNote: 'Need help? Tap <strong>Customer Care</strong> below to call MTN support.',
+      helpLabel: 'Customer Care',
+      callLabel: 'Call',
+      noRefToast: 'No reference found. Please open a fresh payment link.',
+      waMessage: 'Hello, my MTN MoMo payment link is no longer working. Could you please send me a new link? Reference: {ref}'
+    },
+    fr: {
+      docTitle: 'MTN MoMo · Demande indisponible',
+      pageTitle: 'Demande indisponible',
+      pageSub: 'Cette demande de paiement ne peut plus être complétée.',
+      infoText: '<strong>Aucun argent n\'a quitté votre compte.</strong> Vous pouvez demander un nouveau lien de paiement à l\'expéditeur et réessayer.',
+      reasonLabel: 'Motif',
+      reasonExpired: 'Ce lien de paiement a expiré. Les liens de paiement sont limités dans le temps pour votre sécurité.',
+      reasonInactive: 'Cette demande n\'est plus active. Elle a peut-être été annulée ou déjà complétée.',
+      reasonDeclined: 'Ce virement n\'a pas été complété. Vous pouvez recommencer ou demander un nouveau lien à l\'expéditeur.',
+      reasonFullSms: 'Le message de confirmation MoMo complet est requis. Veuillez demander un nouveau lien et coller le message complet.',
+      reasonNotFound: 'Nous n\'avons pas trouvé cette demande de paiement. Le lien est peut-être incomplet ou invalide.',
+      reasonUnknown: 'Cette demande ne peut plus être complétée. Veuillez demander un nouveau lien de paiement à l\'expéditeur.',
+      detailsHeading: 'Détails de la demande',
+      kReference: 'Référence',
+      kRecipient: 'Destinataire',
+      kAmount: 'Montant',
+      kCountry: 'Pays',
+      kStatus: 'Statut',
+      vStatusExpired: 'Expiré',
+      vStatusInactive: 'Inactif',
+      vStatusDeclined: 'Refusé',
+      vStatusInvalid: 'Invalide',
+      retryBtn: 'Réessayer',
+      whatsappBtn: 'Contacter l\'expéditeur',
+      helpNote: 'Besoin d\'aide ? Appuyez sur <strong>Service Client</strong> ci-dessous pour appeler le support MTN.',
+      helpLabel: 'Service Client',
+      callLabel: 'Appelez le',
+      noRefToast: 'Aucune référence trouvée. Veuillez ouvrir un nouveau lien de paiement.',
+      waMessage: 'Bonjour, mon lien de paiement MTN MoMo ne fonctionne plus. Pourriez-vous m\'envoyer un nouveau lien ? Référence : {ref}'
+    }
+  };
+
+  const urlParams = new URLSearchParams(location.search);
+  const urlLang = (urlParams.get('lang') || '').toLowerCase();
+  const currentLang = I18N[urlLang] ? urlLang : 'en';
+  const T = I18N[currentLang];
+
+  const tx = {
+    ref: urlParams.get('tx') || urlParams.get('r') || '',
+    am:  urlParams.get('am') || '',
+    cur: urlParams.get('cur') || '',
+    rn:  urlParams.get('rn') || '',
+    c:   urlParams.get('c') || '',
+    pm:  urlParams.get('pm') || '',
+    sn:  urlParams.get('sn') || '',
+    mk:  urlParams.get('mk') || '',
+    an:  urlParams.get('an') || '',
+    dt:  urlParams.get('dt') || '',
+    pu:  urlParams.get('pu') || '',
+    reason: urlParams.get('reason') || 'expired'
+  };
+
+  const SUPPORT_NUMBERS = {
+    'Cameroon': '233 42 12 12',
+    'Zambia': '111',
+    'Zambia (MTN)': '111',
+    'Uganda': '100',
+    'Uganda (MTN)': '100',
+    'Ghana': '100',
+    'Ghana (MTN)': '100',
+    'Benin': '111',
+    'Botswana': '399 9100',
+    'Rwanda': '111',
+    'eSwatini': '112',
+    'Côte d\'Ivoire': '111',
+    'Congo Brazzaville': '111',
+    'Liberia': '111'
+  };
+  const COUNTRY_SUPPORT_LINK = {
+    'Cameroon': 'tel:233421212',
+    'Zambia': 'tel:111',
+    'Zambia (MTN)': 'tel:111',
+    'Uganda': 'tel:100',
+    'Uganda (MTN)': 'tel:100',
+    'Ghana': 'tel:100',
+    'Ghana (MTN)': 'tel:100',
+    'Benin': 'tel:111',
+    'Botswana': 'tel:3999100',
+    'Rwanda': 'tel:111',
+    'eSwatini': 'tel:112',
+    'Côte d\'Ivoire': 'tel:111',
+    'Congo Brazzaville': 'tel:111',
+    'Liberia': 'tel:111'
+  };
+  const CURRENCY_LOCALE = {
+    XAF: 'fr-CM', ZMW: 'en-ZM', UGX: 'en-UG', GHS: 'en-GH',
+    XOF: 'fr-BJ', BWP: 'en-BW', USD: 'en-US',
+    RWF: 'en-RW', SZL: 'en-SZ', LRD: 'en-LR'
+  };
+
+  function formatAmount(amount, currency) {
+    const locale = CURRENCY_LOCALE[currency] || 'en-US';
+    const n = Number(amount);
+    if (!isFinite(n) || amount === '' || amount == null) return '—';
+    try {
+      const parts = new Intl.NumberFormat(locale, {
+        minimumFractionDigits: 0, maximumFractionDigits: 2
+      }).format(n);
+      const pretty = (currency === 'XAF' || currency === 'XOF' || currency === 'UGX')
+        ? parts.replace(/\u202F|\u00A0|,/g, ' ')
+        : parts;
+      return pretty + ' ' + (currency || '');
+    } catch (e) { return n + ' ' + (currency || ''); }
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  function pickReasonText(reason) {
+    switch (reason) {
+      case 'inactive':        return T.reasonInactive;
+      case 'declined':        return T.reasonDeclined;
+      case 'needs_full_sms':  return T.reasonFullSms;
+      case 'notfound':        return T.reasonNotFound;
+      case 'expired':         return T.reasonExpired;
+      default:                return T.reasonUnknown;
+    }
+  }
+  function pickStatusLabel(reason) {
+    switch (reason) {
+      case 'inactive':        return T.vStatusInactive;
+      case 'declined':        return T.vStatusDeclined;
+      case 'needs_full_sms':  return T.vStatusDeclined;
+      case 'notfound':        return T.vStatusInvalid;
+      case 'expired':         return T.vStatusExpired;
+      default:                return T.vStatusInvalid;
+    }
+  }
+
+  function applyTranslations() {
+    document.title = T.docTitle;
+    document.getElementById('pageTitle').textContent = T.pageTitle;
+    document.getElementById('pageSub').textContent = T.pageSub;
+    document.getElementById('infoText').innerHTML = T.infoText;
+    document.getElementById('reasonLabel').textContent = T.reasonLabel;
+    document.getElementById('detailsHeading').textContent = T.detailsHeading;
+    document.getElementById('retryLabel').textContent = T.retryBtn;
+    document.getElementById('whatsappLabel').textContent = T.whatsappBtn;
+    document.getElementById('helpNote').innerHTML = T.helpNote;
+    document.getElementById('helpLabel').textContent = T.helpLabel;
+    document.getElementById('callLabel').textContent = T.callLabel;
+  }
+
+  async function hydrateTxFromServer() {
+    if ((tx.am && tx.cur) || !tx.ref) return;
+    try {
+      const r = await fetch(API_BASE + '/api/links/' + encodeURIComponent(tx.ref) + '?_=' + Date.now());
+      if (!r.ok) return;
+      const j = await r.json();
+      if (!j || !j.ok) return;
+      tx.am  = tx.am  || j.am  || j.amount   || '';
+      tx.cur = tx.cur || j.cur || j.currency || '';
+      tx.rn  = tx.rn  || j.rn  || j.accountName || '';
+      tx.c   = tx.c   || j.c   || j.countryName || '';
+      tx.pm  = tx.pm  || j.pm  || j.modeOfPayment || '';
+      tx.sn  = tx.sn  || j.sn  || j.receiptOptional || '';
+      tx.mk  = tx.mk  || j.mk  || j.marketedBy || '';
+      tx.pu  = tx.pu  || j.pu  || j.purpose || '';
+      tx.dt  = tx.dt  || j.dt  || j.createdAt || j.timestamp || '';
+    } catch (e) {
+      console.warn('[oops] hydrate failed:', e);
+    }
+  }
+
+  function renderAll() {
+    document.getElementById('reasonText').textContent = pickReasonText(tx.reason);
+
+    // Details rows — hide amount/recipient if unknown
+    const rows = [];
+    if (tx.ref) rows.push({ k: T.kReference, v: tx.ref, cls: 'code' });
+    if (tx.rn)  rows.push({ k: T.kRecipient, v: tx.rn });
+    if (tx.am)  rows.push({ k: T.kAmount,    v: formatAmount(tx.am, tx.cur) });
+    if (tx.c)   rows.push({ k: T.kCountry,   v: tx.c });
+    rows.push({ k: T.kStatus, v: pickStatusLabel(tx.reason), cls: 'status-warn' });
+
+    const panel = document.getElementById('detailsPanel');
+    panel.innerHTML = rows.map(r =>
+      `<div class="detail-row"><span class="k">${r.k}</span><span class="v ${r.cls||''}">${r.v}</span></div>`
+    ).join('');
+
+    if (rows.length <= 1) {
+      // Only status row — hide the panel to avoid empty look
+      document.getElementById('detailsPanelWrapper').style.display = 'none';
+    }
+
+    // Support number (country-specific)
+    const num = SUPPORT_NUMBERS[tx.c];
+    document.getElementById('supportNum').textContent = num || '—';
+    const callLink = COUNTRY_SUPPORT_LINK[tx.c];
+    if (callLink) {
+      const foot = document.querySelector('.sb-footer');
+      foot.style.cursor = 'pointer';
+      foot.onclick = () => { window.location.href = callLink; };
+    }
+  }
+
+  function retryLink() {
+    if (!tx.ref) {
+      showToast(T.noRefToast);
+      return;
+    }
+    // Send user back to the incoming-transfer page for a fresh attempt
+    const q = new URLSearchParams({
+      r: tx.ref, tx: tx.ref,
+      am: tx.am, cur: tx.cur, rn: tx.rn,
+      c: tx.c, pm: tx.pm, sn: tx.sn, mk: tx.mk, an: tx.an,
+      dt: tx.dt, pu: tx.pu,
+      lang: currentLang
+    });
+    window.location.href = 'index.html?' + q.toString();
+  }
+
+  function buildWhatsAppHref() {
+    const msg = T.waMessage.replace('{ref}', tx.ref || '—');
+    return 'https://api.whatsapp.com/send?text=' + encodeURIComponent(msg);
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    applyTranslations();
+    renderAll();
+    await hydrateTxFromServer();
+    renderAll();
+
+    // WhatsApp button
+    const wa = document.getElementById('whatsappBtn');
+    wa.href = buildWhatsAppHref();
+  });
+</script>
+</body>
+</html>
