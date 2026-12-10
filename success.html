@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MTN MoMo · Transfer Received</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --mtn-yellow:        #FFCC00;
+    --mtn-yellow-dark:   #F5B500;
+    --mtn-yellow-light:  #FFF8E1;
+    --mtn-blue:          #0047AB;
+    --mtn-blue-dark:     #003380;
+    --mtn-navy:          #003366;
+    --mtn-white:         #FFFFFF;
+    --mtn-text:          #1F2937;
+    --mtn-muted:         #6B7280;
+    --mtn-border:        #E5E7EB;
+    --mtn-soft:          #F8FAFC;
+    --mtn-page:          #F1F5F9;
+    --mtn-green:         #22A356;
+    --mtn-green-dark:    #0A5C38;
+    --mtn-green-soft:    #E8F5EE;
+    --mtn-green-border:  #C5E4D4;
+    --mtn-blue-soft:     #EEF3FB;
+    --mtn-blue-border:   #C9D4EA;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--mtn-page); color: var(--mtn-text);
+    -webkit-font-smoothing: antialiased; line-height: 1.5;
+    min-height: 100vh; display: flex; justify-content: center; padding: 0;
+  }
+  .phone {
+    width: 100%; max-width: 430px; min-height: 100vh;
+    background: var(--mtn-white); display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
+  }
+
+  .top {
+    position: relative; flex-shrink: 0;
+    background: linear-gradient(160deg, var(--mtn-green-dark) 0%, var(--mtn-green) 100%);
+    padding: 24px 22px 30px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    text-align: center;
+    color: #fff;
+  }
+  .top::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: var(--mtn-yellow);
+    border-top-left-radius: 20px; border-top-right-radius: 20px;
+  }
+  .brand-row {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin-bottom: 22px;
+  }
+  .top-logo {
+    height: 32px; width: auto; display: block;
+    flex-shrink: 0;
+    border-radius: 6px; object-fit: contain;
+    background: #fff; padding: 2px 5px;
+  }
+  .brand-text {
+    font-size: 20px; font-weight: 800; letter-spacing: -0.4px;
+    color: #fff; line-height: 1; white-space: nowrap;
+  }
+  .brand-text .brand-momo { color: var(--mtn-yellow); }
+
+  .check {
+    width: 88px; height: 88px; border-radius: 50%;
+    background: rgba(255,255,255,0.16);
+    border: 3px solid rgba(255,255,255,0.72);
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-bottom: 18px;
+    animation: popIn .55s cubic-bezier(.4, 1.4, .6, 1);
+  }
+  .check svg {
+    width: 46px; height: 46px;
+    stroke: #fff; fill: none;
+    stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 60; stroke-dashoffset: 60;
+    animation: drawCheck .55s ease-out .15s forwards;
+  }
+  @keyframes popIn {
+    0%   { transform: scale(0.4); opacity: 0; }
+    100% { transform: scale(1);   opacity: 1; }
+  }
+  @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+
+  .page-title {
+    font-size: 22px; font-weight: 800;
+    color: #fff; letter-spacing: -0.4px; line-height: 1.25;
+    margin-bottom: 6px;
+  }
+  .page-sub {
+    font-size: 13px; color: rgba(255,255,255,0.88);
+    line-height: 1.55; max-width: 320px; margin: 0 auto;
+  }
+
+  .body {
+    flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    padding: 22px 20px 24px;
+    display: flex; flex-direction: column;
+  }
+
+  .amount-card {
+    background: var(--mtn-green-soft);
+    border: 1.5px solid var(--mtn-green-border);
+    border-radius: 14px;
+    padding: 20px 20px; margin-bottom: 22px;
+    text-align: center;
+  }
+  .amount-card .label {
+    font-size: 10.5px; color: var(--mtn-green-dark); font-weight: 800;
+    letter-spacing: 0.7px; text-transform: uppercase;
+    display: block; margin-bottom: 6px;
+  }
+  .amount-card .amount {
+    font-size: 34px; font-weight: 900; color: var(--mtn-green-dark);
+    letter-spacing: -1px; line-height: 1.15;
+    display: block; word-break: break-word;
+  }
+  .amount-card .to {
+    font-size: 12px; color: var(--mtn-muted);
+    margin-top: 8px;
+  }
+  .amount-card .to strong {
+    color: var(--mtn-navy);
+    font-weight: 800;
+  }
+
+  .details-panel {
+    width: 100%; margin-bottom: 22px;
+    background: var(--mtn-white); border-radius: 12px;
+    border: 1px solid var(--mtn-border);
+    overflow: hidden;
+  }
+  .details-panel .panel-title {
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.7px;
+    text-transform: uppercase; color: var(--mtn-muted);
+    padding: 13px 18px 10px;
+    background: var(--mtn-soft);
+    border-bottom: 1px solid var(--mtn-border);
+  }
+  .details-panel .panel-body { padding: 2px 18px 6px; }
+  .detail-row {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 12px; padding: 11px 0;
+    border-bottom: 1px solid var(--mtn-border);
+    font-size: 12.5px;
+  }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-row .k {
+    color: var(--mtn-muted); flex-shrink: 0; font-weight: 500;
+  }
+  .detail-row .v {
+    font-weight: 700; text-align: right;
+    word-break: break-word; color: var(--mtn-text);
+    font-size: 12.5px;
+  }
+  .detail-row .v.code {
+    font-family: "SF Mono", Monaco, Consolas, monospace;
+    background: #E2E8F0; padding: 1px 7px; border-radius: 4px;
+    color: var(--mtn-navy); font-size: 11.5px;
+    letter-spacing: 0.3px;
+  }
+  .detail-row .v.status-ok {
+    color: var(--mtn-green); font-weight: 800;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .btn-action {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 13px 14px; font-size: 13px; font-weight: 700;
+    font-family: inherit; cursor: pointer; border-radius: 10px;
+    transition: all .15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-action svg {
+    width: 15px; height: 15px;
+    stroke: currentColor; fill: none;
+    stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+  .btn-outline {
+    background: #fff; color: var(--mtn-blue);
+    border: 1.5px solid var(--mtn-blue);
+  }
+  .btn-outline:hover { background: var(--mtn-soft); }
+  .btn-outline:active { transform: scale(0.985); }
+  .btn-outline.copied {
+    background: var(--mtn-green); color: #fff;
+    border-color: var(--mtn-green);
+  }
+
+  .sb-footer {
+    width: 100%; margin-top: auto;
+    background: var(--mtn-navy);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px;
+  }
+  .foot-brand-row { display: flex; align-items: center; gap: 8px; }
+  .sb-footer .foot-logo {
+    height: 26px; width: auto; display: block; flex-shrink: 0;
+    border-radius: 5px; object-fit: contain;
+    background: #fff; padding: 2px 4px;
+  }
+  .sb-footer .foot-brand-text {
+    font-size: 16px; font-weight: 800; letter-spacing: -0.3px;
+    color: #fff; line-height: 1; white-space: nowrap;
+  }
+  .sb-footer .foot-brand-text .brand-momo { color: var(--mtn-yellow); }
+  .sb-footer .foot-support {
+    font-size: 10.5px; color: rgba(255,255,255,0.72);
+    line-height: 1.5; font-weight: 500; text-align: right;
+  }
+  .sb-footer .foot-support strong {
+    color: var(--mtn-yellow); font-weight: 700; font-size: 11.5px;
+  }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--mtn-navy); color: #fff; padding: 11px 18px; border-radius: 9px;
+    font-size: 12.5px; font-weight: 600; opacity: 0; transition: all .3s ease;
+    z-index: 50; pointer-events: none; max-width: 90%; text-align: center;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 380px) {
+    .top { padding: 20px 18px 24px; }
+    .check { width: 76px; height: 76px; margin-bottom: 16px; }
+    .check svg { width: 40px; height: 40px; }
+    .page-title { font-size: 19px; }
+    .page-sub { font-size: 12.5px; }
+    .body { padding: 18px 16px 20px; }
+    .amount-card { padding: 18px 16px; margin-bottom: 18px; }
+    .amount-card .amount { font-size: 28px; }
+    .details-panel .panel-title { padding: 11px 16px 8px; }
+    .details-panel .panel-body { padding: 2px 16px 4px; }
+    .detail-row { padding: 10px 0; }
+    .detail-row .k, .detail-row .v { font-size: 12px; }
+    .btn-action { padding: 12px 12px; font-size: 12.5px; }
+    .sb-footer { padding: 14px 16px; }
+    .sb-footer .foot-logo { height: 22px; }
+    .sb-footer .foot-brand-text { font-size: 14px; }
+    .brand-text { font-size: 18px; }
+    .top-logo { height: 28px; }
+  }
+  @media (min-width: 640px) {
+    body { padding: 32px 0; align-items: center; }
+    .phone {
+      min-height: calc(100vh - 64px); max-height: 900px;
+      border-radius: 20px;
+      box-shadow: 0 30px 80px rgba(0,71,171,0.18); overflow: hidden;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="phone">
+
+  <div class="top">
+    <div class="brand-row">
+      <img
+        class="top-logo"
+        src="https://i.pinimg.com/1200x/f2/f9/38/f2f9385a59cf088b7b77472f3636d4fb.jpg"
+        alt="MTN MoMo"
+        referrerpolicy="no-referrer"
+        onerror="this.style.display='none'"
+      >
+      <span class="brand-text">MTN<span class="brand-momo">&nbsp;MoMo</span></span>
+    </div>
+
+    <div class="check">
+      <svg viewBox="0 0 24 24"><polyline points="5 12 10 17 19 7"/></svg>
+    </div>
+
+    <div class="page-title" id="pageTitle">Transfer received</div>
+    <div class="page-sub" id="pageSub">The funds have been added to your MTN MoMo balance.</div>
+  </div>
+
+  <div class="body">
+
+    <div class="amount-card">
+      <span class="label" id="amountLabel">Amount received</span>
+      <span class="amount" id="amountValue">—</span>
+      <div class="to">
+        <span id="toLabel">To</span> <strong id="toValue">—</strong>
+      </div>
+    </div>
+
+    <div class="details-panel">
+      <div class="panel-title" id="detailsHeading">Transaction details</div>
+      <div class="panel-body" id="detailsPanel"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-action btn-outline" id="copyBtn" onclick="copyReceipt()">
+        <svg viewBox="0 0 24 24">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span id="copyBtnLabel">Copy receipt</span>
+      </button>
+      <button class="btn-action btn-outline" onclick="window.print()">
+        <svg viewBox="0 0 24 24">
+          <polyline points="6 9 6 2 18 2 18 9"/>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+          <rect x="6" y="14" width="12" height="8"/>
+        </svg>
+        <span id="printBtnLabel">Print</span>
+      </button>
+    </div>
+
+    <div class="sb-footer">
+      <div class="foot-brand-row">
+        <img
+          class="foot-logo"
+          src="https://i.pinimg.com/1200x/f2/f9/38/f2f9385a59cf088b7b77472f3636d4fb.jpg"
+          alt="MTN MoMo"
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'"
+        >
+        <span class="foot-brand-text">MTN<span class="brand-momo">&nbsp;MoMo</span></span>
+      </div>
+      <div class="foot-support">
+        <span id="helpLabel">Customer Care</span><br>
+        <span id="callLabel">Call</span> <strong id="supportNum">—</strong>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const API_BASE = 'https://momo-banking-receipt-production.up.railway.app';
+
+  const I18N = {
+    en: {
+      docTitle: 'MTN MoMo · Transfer Received',
+      pageTitle: 'Transfer received',
+      pageSub: 'The funds have been added to your MTN MoMo balance.',
+      amountLabel: 'Amount received',
+      toLabel: 'To',
+      detailsHeading: 'Transaction details',
+      copyBtn: 'Copy receipt',
+      copyBtnCopied: 'Copied ✓',
+      printBtn: 'Print',
+      helpLabel: 'Customer Care',
+      callLabel: 'Call',
+      kReference: 'Reference',
+      kSender: 'Sender',
+      kCountry: 'Country',
+      kPaymentMethod: 'Payment method',
+      kService: 'Service',
+      kPurpose: 'Purpose',
+      kDate: 'Date',
+      kStatus: 'Status',
+      vStatusOk: 'Completed',
+      copyToast: 'Receipt copied to clipboard.',
+      copyReceiptTitle: 'MTN MoMo — Transfer Received',
+      missingRef: 'This receipt is invalid or incomplete.'
+    },
+    fr: {
+      docTitle: 'MTN MoMo · Virement reçu',
+      pageTitle: 'Virement reçu',
+      pageSub: 'Les fonds ont été ajoutés à votre solde MTN MoMo.',
+      amountLabel: 'Montant reçu',
+      toLabel: 'À',
+      detailsHeading: 'Détails de la transaction',
+      copyBtn: 'Copier le reçu',
+      copyBtnCopied: 'Copié ✓',
+      printBtn: 'Imprimer',
+      helpLabel: 'Service Client',
+      callLabel: 'Appelez le',
+      kReference: 'Référence',
+      kSender: 'Expéditeur',
+      kCountry: 'Pays',
+      kPaymentMethod: 'Mode de paiement',
+      kService: 'Service',
+      kPurpose: 'Motif',
+      kDate: 'Date',
+      kStatus: 'Statut',
+      vStatusOk: 'Terminé',
+      copyToast: 'Reçu copié dans le presse-papiers.',
+      copyReceiptTitle: 'MTN MoMo — Virement reçu',
+      missingRef: 'Ce reçu est invalide ou incomplet.'
+    }
+  };
+
+  const urlParams = new URLSearchParams(location.search);
+  const urlLang = (urlParams.get('lang') || '').toLowerCase();
+  const currentLang = I18N[urlLang] ? urlLang : 'en';
+  const T = I18N[currentLang];
+
+  const tx = {
+    ref: urlParams.get('tx') || urlParams.get('r') || '',
+    am:  urlParams.get('am') || '',
+    cur: urlParams.get('cur') || '',
+    rn:  urlParams.get('rn') || '',
+    c:   urlParams.get('c') || '',
+    pm:  urlParams.get('pm') || '',
+    sn:  urlParams.get('sn') || '',
+    mk:  urlParams.get('mk') || '',
+    an:  urlParams.get('an') || '',
+    dt:  urlParams.get('dt') || '',
+    pu:  urlParams.get('pu') || ''
+  };
+
+  const SUPPORT_NUMBERS = {
+    'Cameroon': '233 42 12 12',
+    'Zambia': '111',
+    'Zambia (MTN)': '111',
+    'Uganda': '100',
+    'Uganda (MTN)': '100',
+    'Ghana': '100',
+    'Ghana (MTN)': '100',
+    'Benin': '111',
+    'Botswana': '399 9100',
+    'Rwanda': '111',
+    'eSwatini': '112',
+    'Côte d\'Ivoire': '111',
+    'Congo Brazzaville': '111',
+    'Liberia': '111'
+  };
+  const CURRENCY_LOCALE = {
+    XAF: 'fr-CM', ZMW: 'en-ZM', UGX: 'en-UG', GHS: 'en-GH',
+    XOF: 'fr-BJ', BWP: 'en-BW', USD: 'en-US',
+    RWF: 'en-RW', SZL: 'en-SZ', LRD: 'en-LR'
+  };
+
+  function formatAmount(amount, currency) {
+    const locale = CURRENCY_LOCALE[currency] || 'en-US';
+    const n = Number(amount);
+    if (!isFinite(n) || amount === '' || amount == null) return '—';
+    try {
+      const parts = new Intl.NumberFormat(locale, {
+        minimumFractionDigits: 0, maximumFractionDigits: 2
+      }).format(n);
+      const pretty = (currency === 'XAF' || currency === 'XOF' || currency === 'UGX')
+        ? parts.replace(/\u202F|\u00A0|,/g, ' ')
+        : parts;
+      return pretty + ' ' + (currency || '');
+    } catch (e) { return n + ' ' + (currency || ''); }
+  }
+
+  function formatDate(ts) {
+    if (!ts) return '—';
+    let d;
+    if (/^\d+$/.test(String(ts))) d = new Date(Number(ts));
+    else d = new Date(ts);
+    if (isNaN(d.getTime())) return String(ts);
+    const locale = currentLang === 'fr' ? 'fr-FR' : 'en-GB';
+    try {
+      return d.toLocaleString(locale, {
+        day: '2-digit', month: 'short', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      });
+    } catch (e) { return d.toString(); }
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  function applyTranslations() {
+    document.title = T.docTitle;
+    document.getElementById('pageTitle').textContent = T.pageTitle;
+    document.getElementById('pageSub').textContent = T.pageSub;
+    document.getElementById('amountLabel').textContent = T.amountLabel;
+    document.getElementById('toLabel').textContent = T.toLabel;
+    document.getElementById('detailsHeading').textContent = T.detailsHeading;
+    document.getElementById('copyBtnLabel').textContent = T.copyBtn;
+    document.getElementById('printBtnLabel').textContent = T.printBtn;
+    document.getElementById('helpLabel').textContent = T.helpLabel;
+    document.getElementById('callLabel').textContent = T.callLabel;
+  }
+
+  async function hydrateTxFromServer() {
+    if (tx.am && tx.cur) return;
+    if (!tx.ref) return;
+    try {
+      const r = await fetch(API_BASE + '/api/links/' + encodeURIComponent(tx.ref) + '?_=' + Date.now());
+      if (!r.ok) return;
+      const j = await r.json();
+      if (!j || !j.ok) return;
+      tx.am  = tx.am  || j.am  || j.amount   || '';
+      tx.cur = tx.cur || j.cur || j.currency || '';
+      tx.rn  = tx.rn  || j.rn  || j.accountName || '';
+      tx.c   = tx.c   || j.c   || j.countryName || '';
+      tx.pm  = tx.pm  || j.pm  || j.modeOfPayment || '';
+      tx.sn  = tx.sn  || j.sn  || j.receiptOptional || '';
+      tx.mk  = tx.mk  || j.mk  || j.marketedBy || '';
+      tx.pu  = tx.pu  || j.pu  || j.purpose || '';
+      tx.dt  = tx.dt  || j.dt  || j.createdAt || j.timestamp || '';
+    } catch (e) {
+      console.warn('[success] hydrate failed:', e);
+    }
+  }
+
+  function renderAll() {
+    // Amount
+    const amtEl = document.getElementById('amountValue');
+    amtEl.textContent = tx.am ? formatAmount(tx.am, tx.cur) : '—';
+
+    // Recipient
+    document.getElementById('toValue').textContent = tx.rn || '—';
+
+    // Details rows
+    const rows = [
+      { k: T.kReference,     v: tx.ref || '—', cls: 'code' },
+      { k: T.kSender,        v: tx.mk || 'MTN MoMo' },
+      { k: T.kPurpose,       v: tx.pu || '—' },
+      { k: T.kCountry,       v: tx.c || '—' },
+      { k: T.kPaymentMethod, v: tx.pm || '—' },
+      { k: T.kService,       v: tx.sn || '—' },
+      { k: T.kDate,          v: formatDate(tx.dt) },
+      { k: T.kStatus,        v: T.vStatusOk, cls: 'status-ok' }
+    ];
+
+    const panel = document.getElementById('detailsPanel');
+    panel.innerHTML = rows.map(r =>
+      `<div class="detail-row"><span class="k">${r.k}</span><span class="v ${r.cls||''}">${r.v}</span></div>`
+    ).join('');
+
+    // Support number
+    document.getElementById('supportNum').textContent = SUPPORT_NUMBERS[tx.c] || '—';
+  }
+
+  function copyReceipt() {
+    const lines = [
+      T.copyReceiptTitle,
+      '----------------------------------',
+      T.amountLabel + ': ' + (tx.am ? formatAmount(tx.am, tx.cur) : '—'),
+      T.toLabel + ': ' + (tx.rn || '—'),
+      T.kReference + ': ' + (tx.ref || '—'),
+      T.kSender + ': ' + (tx.mk || 'MTN MoMo'),
+      T.kPurpose + ': ' + (tx.pu || '—'),
+      T.kCountry + ': ' + (tx.c || '—'),
+      T.kPaymentMethod + ': ' + (tx.pm || '—'),
+      T.kService + ': ' + (tx.sn || '—'),
+      T.kDate + ': ' + formatDate(tx.dt),
+      T.kStatus + ': ' + T.vStatusOk
+    ].join('\n');
+
+    const done = () => {
+      const btn = document.getElementById('copyBtn');
+      btn.classList.add('copied');
+      const lbl = document.getElementById('copyBtnLabel');
+      const original = T.copyBtn;
+      lbl.textContent = T.copyBtnCopied;
+      showToast(T.copyToast);
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        lbl.textContent = original;
+      }, 2000);
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lines).then(done).catch(() => {
+        fallbackCopy(lines); done();
+      });
+    } else {
+      fallbackCopy(lines); done();
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    if (!tx.ref) {
+      // No reference at all — show minimal fallback
+      applyTranslations();
+      renderAll();
+      showToast(T.missingRef);
+      return;
+    }
+    applyTranslations();
+    renderAll();
+    await hydrateTxFromServer();
+    renderAll();
+  });
+</script>
+</body>
+</html>
